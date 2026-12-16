@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next available appointments widget: examples</title>
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; background: #f6f7f8; color: #1d2327; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 1.6rem; margin: 0 0 8px; }
+  p.lede { margin: 0 0 32px; color: #50575e; max-width: 640px; }
+  .clinics { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: start; }
+  h2 { font-size: 1.1rem; margin: 0 0 4px; padding: 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Next available appointments widget</h1>
+  <p class="lede">Live examples for two clinics. These are the clinics' real open times. Tapping a time opens online booking with that visit type, day and time already selected.</p>
+  <div class="clinics">
+    <section>
+      <h2>West Hills Animal Hospital</h2>
+      <script src="https://booking.getoliver.com/next-available-widget.js" data-clinic="4c13b982-ebed-46e3-9364-6c9bf5bda79d" async></script>
+    </section>
+    <section>
+      <h2>Lange Animal Hospital</h2>
+      <script src="https://booking.getoliver.com/next-available-widget.js" data-clinic="fdbe748d-8eb5-4ec5-bcd0-c158f1589cd3" async></script>
+    </section>
+  </div>
+</main>
+</body>
+</html>
