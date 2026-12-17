@@ -3,31 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Next available appointments widget: examples</title>
+<title>West Hills Animal Hospital with Oliver's next available appointments (demo)</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; background: #f6f7f8; color: #1d2327; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; }
-  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 56px; }
-  h1 { font-size: 1.6rem; margin: 0 0 8px; }
-  p.lede { margin: 0 0 32px; color: #50575e; max-width: 640px; }
-  .clinics { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: start; }
-  h2 { font-size: 1.1rem; margin: 0 0 4px; padding: 0 10px; }
+  :root { --teal: #1b5571; --maroon: #7f1412; --gold: #dba347; --ink: #1d1d1f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.55; }
+  a { color: inherit; text-decoration: none; }
+
+  .demo-bar { background: #111; color: #ddd; font-size: 13px; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; }
+  .demo-bar a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+  .demo-bar a[aria-current] { text-decoration: none; font-weight: 700; }
+
+  .topbar { background: var(--teal); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+  .topbar .wrap { display: flex; justify-content: flex-end; align-items: center; gap: 14px; padding: 9px 30px; }
+  .topbar .sep { opacity: .6; }
+  .topbar .emergency { background: #f05a5a; padding: 6px 14px; border-radius: 4px; letter-spacing: .05em; }
+
+  header.site { border-bottom: 1px solid #eee; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 30px; }
+  header.site img { height: 92px; width: auto; display: block; }
+  .header-right { text-align: right; }
+  .contact-line { font-size: 17px; }
+  .contact-line span + span { border-left: 1px solid #ddd; margin-left: 8px; padding-left: 8px; }
+  .contact-line .accent { color: var(--maroon); }
+  .contact-line .accent.bold { font-weight: 700; }
+  nav.main { margin-top: 14px; display: flex; gap: 22px; justify-content: flex-end; font-size: 14px; font-weight: 600; letter-spacing: .01em; }
+  nav.main a:first-child { color: var(--maroon); }
+
+  .hero { position: relative; color: #fff; text-align: center; padding: 64px 24px 72px;
+    background: linear-gradient(160deg, rgba(122, 22, 20, .86), rgba(27, 85, 113, .82)), url(img/wh-dog.jpg) center 35% / cover; }
+  .hero .eyebrow { color: var(--gold); font-weight: 700; font-size: 17px; margin: 0 0 10px; }
+  .hero h1 { font-size: clamp(32px, 4.6vw, 58px); line-height: 1.12; margin: 0 auto 16px; max-width: 1100px; font-weight: 800; letter-spacing: -.01em; }
+  .hero p.sub { font-size: 18px; max-width: 860px; margin: 0 auto 30px; opacity: .95; }
+  .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .widget-card { width: 100%; max-width: 460px; text-align: left; }
+  .call { display: inline-flex; align-items: center; gap: 8px; background: var(--maroon); color: #fff; font-weight: 700; padding: 14px 28px; border-radius: 6px; }
+
+  .stats { background: var(--maroon); padding: 44px 30px; }
+  .stats .grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .stat { background: var(--gold); color: #fff; border-radius: 14px; text-align: center; padding: 14px 10px 18px; }
+  .stat b { display: block; font-size: 44px; line-height: 1.1; font-weight: 800; }
+  .stat span { font-weight: 700; font-size: 19px; }
+
+  .about { padding: 56px 30px; }
+  .about .card { max-width: 1320px; margin: 0 auto; background: var(--teal); color: #fff; border-radius: 22px; padding: 44px; display: grid; grid-template-columns: minmax(220px, 420px) 1fr; gap: 48px; align-items: center; }
+  .about img { width: 100%; border-radius: 18px; display: block; }
+  .about h2 { font-size: 34px; line-height: 1.2; font-weight: 500; margin: 0 0 10px; }
+  .about h3 { font-size: 22px; font-weight: 400; margin: 0 0 16px; }
+  .about p { font-size: 17px; margin: 0 0 14px; }
+  .about .btn { display: inline-block; margin-top: 8px; background: var(--gold); color: #fff; font-weight: 700; letter-spacing: .08em; font-size: 14px; padding: 16px 36px; border-radius: 6px; }
+
+  footer.site { background: #10394c; color: #d8e3e8; padding: 36px 30px; font-size: 15px; }
+  footer.site .wrap { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  footer.site h4 { color: #fff; margin: 0 0 8px; font-size: 16px; }
+  footer.site table { border-collapse: collapse; }
+  footer.site td { padding: 1px 14px 1px 0; }
+
+  @media (max-width: 900px) {
+    .topbar .wrap { justify-content: center; flex-wrap: wrap; padding: 8px 14px; gap: 8px; }
+    header.site .wrap { flex-direction: column; text-align: center; }
+    .header-right { text-align: center; }
+    .contact-line { font-size: 15px; }
+    nav.main { justify-content: center; flex-wrap: wrap; gap: 10px 16px; }
+    .about .card { grid-template-columns: 1fr; padding: 28px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Next available appointments widget</h1>
-  <p class="lede">Live examples for two clinics. These are the clinics' real open times. Tapping a time opens online booking with that visit type, day and time already selected.</p>
-  <div class="clinics">
-    <section>
-      <h2>West Hills Animal Hospital</h2>
-      <script src="https://booking.getoliver.com/next-available-widget.js" data-clinic="4c13b982-ebed-46e3-9364-6c9bf5bda79d" async></script>
-    </section>
-    <section>
-      <h2>Lange Animal Hospital</h2>
-      <script src="https://booking.getoliver.com/next-available-widget.js" data-clinic="fdbe748d-8eb5-4ec5-bcd0-c158f1589cd3" async></script>
-    </section>
+<div class="demo-bar">
+  <span>Demo of Oliver's next available appointments on a clinic website. The times are live.</span>
+  <span><a href="index.html" aria-current="page">West Hills</a> · <a href="lange.html">Lange</a></span>
+</div>
+
+<div class="topbar"><div class="wrap">
+  <a href="#">BOOK AN APPOINTMENT</a><span class="sep">|</span><a href="#">PET PORTAL</a><span class="sep">|</span><a href="#">ONLINE PHARMACY</a>
+  <a href="#" class="emergency">24/7 EMERGENCY</a>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <img src="img/wh-logo.jpg" alt="West Hills Animal Hospital & Emergency Center">
+  <div class="header-right">
+    <div class="contact-line"><span>800 W. Jericho Turnpike, Huntington, NY 11743</span><span class="accent">(631) 351-6116</span><span class="accent bold">frontdesk@whahzoo.com</span></div>
+    <nav class="main"><a href="#">HOME</a><a href="#">ABOUT US ▾</a><a href="#">VETERINARY SERVICES ▾</a><a href="#">CLIENT CENTER ▾</a><a href="#">REFERRING VETERINARIANS</a><a href="#">CONTACT US ▾</a></nav>
   </div>
-</main>
+</div></header>
+
+<section class="hero">
+  <p class="eyebrow">24/7 Emergency &amp; Full-Service Veterinary Hospital - Huntington, NY</p>
+  <h1>Trusted Pet Care &amp; Emergency Vets on Long Island Since 1982</h1>
+  <p class="sub">Walk in anytime for emergencies, plus full-service wellness, dentistry, surgery, and advanced diagnostics, all under one roof.</p>
+  <div class="hero-actions">
+    <div class="widget-card">
+      <script src="https://booking.getoliver.com/next-available-widget.js" data-clinic="4c13b982-ebed-46e3-9364-6c9bf5bda79d" async></script>
+    </div>
+    <a href="tel:+16313516116" class="call"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Call Now: (631) 351-6116</a>
+  </div>
+</section>
+
+<section class="stats"><div class="grid">
+  <div class="stat"><b>500+</b><span>5-Star Google Reviews</span></div>
+  <div class="stat"><b>40+</b><span>Years Serving Long Island</span></div>
+  <div class="stat"><b>100+</b><span>Team Members on Staff</span></div>
+  <div class="stat"><b>24/7</b><span>Open for Emergencies</span></div>
+</div></section>
+
+<section class="about"><div class="card">
+  <img src="img/wh-dog.jpg" alt="">
+  <div>
+    <h2>Full-Service Animal Hospital and Emergency Care on Long Island, NY</h2>
+    <h3>Your Pet's Veterinarian for Every Stage of Life</h3>
+    <p>West Hills Animal Hospital &amp; Emergency Center serves pet families across Huntington, Melville, Dix Hills and the rest of Suffolk County, with 24/7 emergency care, general wellness, preventive care and specialty care for dogs, cats and exotic animals.</p>
+    <a href="#" class="btn">LEARN MORE ABOUT US</a>
+  </div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+  <div><h4>West Hills Animal Hospital &amp; Emergency Center</h4>800 W. Jericho Turnpike<br>Huntington, NY 11743</div>
+  <div><h4>Contact</h4>(631) 351-6116<br>frontdesk@whahzoo.com</div>
+  <div><h4>Appointment hours</h4>
+    <table>
+      <tr><td>Mon–Fri</td><td>8:30am–8:00pm</td></tr>
+      <tr><td>Saturday</td><td>9:00am–5:00pm</td></tr>
+      <tr><td>Sunday</td><td>8:30am–5:00pm</td></tr>
+      <tr><td>Emergencies</td><td>24/7</td></tr>
+    </table>
+  </div>
+</div></footer>
 </body>
 </html>

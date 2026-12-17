@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lange Animal Hospital with Oliver's next available appointments (demo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #233e6f; --slate: #4c5c8c; --sky: #4a9cc5; --yellow: #f7e6a0; --rule: #e6cf5c; --ink: #222; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+
+  .demo-bar { background: #111; color: #ddd; font-size: 13px; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; }
+  .demo-bar a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+  .demo-bar a[aria-current] { text-decoration: none; font-weight: 700; }
+
+  .topbar { background: var(--navy); color: #fff; font-weight: 700; font-size: 18px; }
+  .topbar .wrap { max-width: 1200px; margin: 0 auto; padding: 18px 24px 14px 230px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .topbar .item { display: flex; align-items: center; gap: 10px; }
+  .topbar .dot { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 16px; background: var(--sky); }
+  .topbar .dot.red { background: #d8232a; }
+  .topbar .phone small { display: block; font-weight: 400; font-style: italic; font-size: 14px; text-align: center; }
+
+  header.site { position: relative; background: #fff; }
+  header.site .wrap { max-width: 1440px; margin: 0 auto; display: flex; align-items: stretch; justify-content: flex-end; padding-left: 230px; }
+  .logo { position: absolute; left: 36px; top: -52px; width: 172px; height: 172px; border-radius: 50%; overflow: hidden; z-index: 2; box-shadow: 0 0 0 1px rgba(0, 0, 0, .04); }
+  .logo img { width: 100%; height: 100%; display: block; }
+  nav.main { display: flex; align-items: center; gap: 56px; flex: 1; justify-content: center; font-size: 15px; color: #444; }
+  nav.main a:first-child { border-top: 3px solid var(--sky); padding-top: 18px; margin-top: -21px; }
+  .book { background: var(--sky); color: #fff; font-size: 18px; padding: 20px 36px; white-space: nowrap; }
+
+  .hero { display: grid; grid-template-columns: minmax(360px, 38%) 1fr; min-height: 620px; }
+  .hero .panel { background: var(--slate); color: #fff; padding: 72px 36px 44px; }
+  .hero h1 { margin: 0; font-weight: 500; }
+  .hero h1 .lead { display: block; font-family: Lato, sans-serif; font-size: 34px; font-weight: 400; }
+  .hero h1 .city { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 62px; line-height: 1.02; letter-spacing: .01em; }
+  .hero .rule { width: 400px; max-width: 100%; height: 2px; background: var(--rule); margin: 14px 0 18px; }
+  .hero p { font-weight: 300; font-size: 18px; margin: 0 0 26px; max-width: 420px; }
+  .widget-card { max-width: 440px; }
+  .hero .photo { background: url(img/lange-hero.jpg) center / cover; }
+
+  .notice { background: var(--yellow); text-align: center; padding: 36px 24px; font-size: 19px; }
+  .notice p { max-width: 1060px; margin: 0 auto 8px; }
+
+  .about { max-width: 1060px; margin: 0 auto; padding: 72px 24px; }
+  .about h2 { font-family: "Barlow Condensed", sans-serif; color: var(--navy); font-weight: 600; font-size: 42px; line-height: 1.05; margin: 0 0 6px; text-transform: uppercase; }
+  .about h3 { font-family: "Barlow Condensed", sans-serif; font-weight: 500; letter-spacing: .12em; font-size: 22px; margin: 0 0 18px; text-transform: uppercase; color: #333; }
+  .about p { font-weight: 300; font-size: 18px; color: #444; }
+
+  footer.site { background: var(--navy); color: #dfe5f0; padding: 36px 24px; font-size: 15px; }
+  footer.site .wrap { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  footer.site h4 { color: #fff; margin: 0 0 8px; font-size: 16px; }
+  footer.site table { border-collapse: collapse; }
+  footer.site td { padding: 1px 14px 1px 0; }
+
+  @media (max-width: 1000px) {
+    .topbar { font-size: 14px; }
+    .topbar .wrap { padding: 12px 16px 12px 150px; flex-wrap: wrap; gap: 8px 16px; justify-content: flex-start; }
+    .topbar .dot { width: 26px; height: 26px; font-size: 13px; }
+    .logo { width: 120px; height: 120px; left: 16px; top: -40px; }
+    header.site .wrap { padding-left: 150px; flex-wrap: wrap; }
+    nav.main { gap: 8px 22px; flex-wrap: wrap; padding: 10px 12px; justify-content: flex-start; }
+    nav.main a:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+    .book { width: 100%; text-align: center; padding: 14px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero .panel { padding: 40px 20px 32px; }
+    .hero h1 .city { font-size: 48px; }
+    .hero .photo { min-height: 300px; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <span>Demo of Oliver's next available appointments on a clinic website. The times are live.</span>
+  <span><a href="index.html">West Hills</a> · <a href="lange.html" aria-current="page">Lange</a></span>
+</div>
+
+<div class="topbar"><div class="wrap">
+  <a href="#" class="item"><span class="dot red">✚</span>EMERGENCY</a>
+  <span class="item"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>10405 KINGSTON PIKE • KNOXVILLE</span>
+  <a href="#" class="item"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>SHOP NOW</a>
+  <a href="tel:+18656906481" class="item phone"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></span><span>865-690-6481<small>24/7 Phone Support</small></span></a>
+</div></div>
+
+<header class="site">
+  <a href="#" class="logo"><img src="img/lange-logo.jpg" alt="Lange Animal Hospital"></a>
+  <div class="wrap">
+    <nav class="main"><a href="#">Home</a><a href="#">About</a><a href="#">Services</a><a href="#">Shop Online</a><a href="#">Resources</a><a href="#">Contact</a></nav>
+    <a href="#" class="book">Book an Appointment</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="panel">
+    <h1><span class="lead">Veterinary &amp; Pet Care in</span><span class="city">KNOXVILLE,<br>TENNESSEE</span></h1>
+    <div class="rule"></div>
+    <p>Compassionate, high-quality care for dogs, cats, birds, small mammals, pocket pets and reptiles at 10405 Kingston Pike in West Knoxville.</p>
+    <div class="widget-card">
+      <script src="https://booking.getoliver.com/next-available-widget.js" data-clinic="fdbe748d-8eb5-4ec5-bcd0-c158f1589cd3" async></script>
+    </div>
+  </div>
+  <div class="photo" role="img" aria-label="A kitten and a puppy"></div>
+</section>
+
+<section class="notice">
+  <p>Life doesn't always go according to plan. At Lange Animal Hospital, we offer <b>same-day appointments</b>, accept drop-offs, and are here to help during an <b>emergency</b>.</p>
+  <p>If you believe your pet is experiencing an emergency, please call ahead so our team can confirm availability for the fastest possible care.</p>
+</section>
+
+<section class="about">
+  <h2>Exceptional, full-service veterinary care in Knoxville, Tennessee</h2>
+  <h3>Experienced, quality pet care since 1977</h3>
+  <p>At Lange Animal Hospital, our veterinarians welcome you and your pets like family. We believe in long-term relationships with our clients and treating our patients like they're our own pets.</p>
+</section>
+
+<footer class="site"><div class="wrap">
+  <div><h4>Lange Animal Hospital</h4>10405 Kingston Pike<br>Knoxville, TN 37922</div>
+  <div><h4>Contact</h4>(865) 690-6481<br>frontdesk@langeanimalhospital.com</div>
+  <div><h4>Hours</h4>
+    <table>
+      <tr><td>Mon–Fri</td><td>7:30am–6:00pm</td></tr>
+      <tr><td>Saturday</td><td>8:00am–12:00pm</td></tr>
+      <tr><td>Sunday</td><td>Closed</td></tr>
+    </table>
+  </div>
+</div></footer>
+</body>
+</html>
