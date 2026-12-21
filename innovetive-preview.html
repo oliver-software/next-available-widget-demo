@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Next available widget at each Innovetive clinic (preview)</title>
+<style>
+  :root { --ink: #1d2f31; --muted: #5b6b6c; --line: #dbe3e3; --bg: #f4f7f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  header .wrap { max-width: 1320px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
+  h1 { margin: 0; font-size: 18px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; color: var(--muted); }
+  #status { font-variant-numeric: tabular-nums; }
+  main { max-width: 1320px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; align-items: start; }
+  .clinic { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .clinic h2 { margin: 0 0 8px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+  .clinic h2 a { font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+  .slot { min-height: 120px; }
+  .waiting { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Next available widget at each Innovetive clinic (preview: solid Today badge)</h1>
+  <div class="controls">
+    <span id="status"></span>
+  </div>
+</div></header>
+<main id="grid"></main>
+<script>
+  var CLINICS = [{"name": "2nd Street Animal Hospital", "id": "1ede6333-94bf-49ed-85d1-4662daf9f935"}, {"name": "Acorn Hill Animal Hospital", "id": "b1eb6a35-78dc-4b8f-a4f8-ca3eddfebd11"}, {"name": "All Animal Hospital", "id": "ddb50b64-8702-49e4-bd73-2e0049fd55fc"}, {"name": "All Creatures Veterinary Hospital", "id": "0599a199-352f-4c19-8874-c388780f9099"}, {"name": "All Pets Animal Hospital Bentonville", "id": "d13161f2-2724-4223-87f0-8875480b3371"}, {"name": "All Pets Animal Hospital Rogers", "id": "958ddc2b-22a0-467f-8855-dc7d80e29bae"}, {"name": "Animal Hospital at Lakewood Ranch", "id": "41a53b5e-115b-4def-bd95-a80c2402f858"}, {"name": "Animal Hospital of Lewisville", "id": "ecabb3a2-701a-4775-a05a-642d3495c1a8"}, {"name": "Animal Medical Center of Austin", "id": "6e310869-a315-4e6c-b15b-f9bab3c5e1ee"}, {"name": "Animal Wellness Center", "id": "3ec496a8-39e2-478e-939e-721de7622ea4"}, {"name": "Archdale Animal Clinic", "id": "345c1e5f-8f78-4472-98f9-dbdd0297aaca"}, {"name": "Austin Urban Vet Center", "id": "d857d810-5fb8-4f24-85ec-407912172584"}, {"name": "Barkfield Animal Hospital", "id": "c1431960-8ad5-4aab-9497-366cfcf0940d"}, {"name": "Bastrop Veterinary Hospital", "id": "766f661c-71a0-4cab-b0dd-28687896dcab"}, {"name": "Bayshore Animal Clinic", "id": "2b3a53c1-0501-4280-8742-1ffb1d3000e7"}, {"name": "Belton Small Animal Clinic", "id": "17bd2219-4089-4427-9cfc-5d1b736ceac5"}, {"name": "Bon Air Animal Hospital", "id": "d358ac04-e57e-4187-a8d1-21d67a9c8976"}, {"name": "Brookhaven Animal Hospital", "id": "436521ba-b259-440b-ae6c-a87258be0842"}, {"name": "Cahaba Valley Animal Clinic", "id": "5fda9082-93f1-45e7-b2fb-44666ad56cc7"}, {"name": "Chisholm Trail Veterinary Clinic of Lockhart", "id": "aa45094b-e0e9-40fc-ab21-d450dac368f9"}, {"name": "Chisholm Trail Veterinary Clinic of Luling", "id": "e3198797-4cab-4b6e-b047-0bd1a9a7761e"}, {"name": "Chisholm Trail Veterinary Clinic of New Braunfels", "id": "52977373-a89a-49b1-8fa5-d53280d8ca2d"}, {"name": "Chowan Animal Hospital", "id": "0b6fc1d9-53f8-4604-bdfc-9aab06e04398"}, {"name": "Cobb Animal Clinic", "id": "4fd25323-8891-4b91-8ba4-5b73488ed75d"}, {"name": "Country Brook Animal Hospital", "id": "a8c15561-68be-4ef9-af24-3fd2736e788c"}, {"name": "Court Square Animal Hospital", "id": "e58736e7-37dd-4975-b3ee-eaf25e65c0d0"}, {"name": "Doc·Side Veterinary Medical Center", "id": "75bc7f3c-9153-4586-b3f8-c528b9d8306c"}, {"name": "Elmore Road Veterinary Clinic", "id": "38a6dbbf-618f-46b2-a65f-af2e57d7de72"}, {"name": "Faulkner Animal Hospital", "id": "a74fa9ea-88dd-4a8e-b468-6ae195d367ab"}, {"name": "Flatt Veterinary Clinic", "id": "ef7dc31b-f5de-4179-a1b0-1a6eb9ffec7f"}, {"name": "Good Water Animal Hospital", "id": "9fde565c-8783-4183-971e-48a42e6f1bf9"}, {"name": "Hernando Animal Clinic", "id": "adce0379-8f51-486b-ad6f-d056cbab2ded"}, {"name": "Landisville Animal Hospital", "id": "da09400a-dc40-4dcb-9b15-e75926d1f878"}, {"name": "Lange Animal Hospital", "id": "fdbe748d-8eb5-4ec5-bcd0-c158f1589cd3"}, {"name": "Lenoir City Animal Clinic", "id": "e2216345-96c8-4abe-8e94-845e1ef26cc8"}, {"name": "Locust Valley Veterinary Clinic", "id": "fd5de33e-9186-48e3-a2d3-71c1c70dc614"}, {"name": "Lookout Valley Veterinary Clinic", "id": "0462e22d-ee11-48f7-9150-ff7d04ae143e"}, {"name": "Loop 363 Animal Hospital", "id": "2be8cae7-1be4-4227-b276-6143529ae761"}, {"name": "Melrose Animal Clinic", "id": "ffba8a2b-d721-4d89-aed1-dceaf18d7667"}, {"name": "Metro Paws Animal Hospital - Oak Cliff", "id": "3d0ce26e-8bf8-4e71-9681-d9aee439c267"}, {"name": "Metro Paws Animal Hospital - Skillman", "id": "16303c10-5d22-4585-91bc-23501e9612b7"}, {"name": "Metro Paws Animal Hospital - White Rock", "id": "be565706-5810-487c-8559-866ad0a3dce2"}, {"name": "Newburgh Veterinary Hospital", "id": "da8c9d6c-3df7-4544-a64c-e2ecb561b1c0"}, {"name": "North Airline Animal Hospital", "id": "0bdd486b-a1c2-4724-9cbc-dfe6f5d14857"}, {"name": "Oyster Bay Animal Hospital", "id": "7f6ba072-0145-4e2d-aa73-6feb278d2b92"}, {"name": "Paz Veterinary East", "id": "545215c4-a029-4a3c-9e3f-d82515cc221b"}, {"name": "Paz Veterinary North", "id": "dcac8460-e3ae-4e58-a0dc-7bd944598438"}, {"name": "Paz Veterinary South", "id": "9373cd79-b1c5-4af2-9139-64dbcfe657bc"}, {"name": "Paz Veterinary West", "id": "648cc8d4-990e-4383-90f2-e9c7a881a3f7"}, {"name": "Pearland Pet Health Center", "id": "bedf33ab-6860-4675-916a-c67f67019e7c"}, {"name": "Ranch Animal Hospital", "id": "1f564045-63ce-4eb9-af1e-a47e92d87d20"}, {"name": "Red Plains Veterinary Emergency & Referral", "id": "fd624e0d-5800-48e6-ba89-140426ec8a50"}, {"name": "Simpsonville Animal Hospital", "id": "79f468ba-ff83-46cc-b936-7df49cd5beed"}, {"name": "Sprayberry Animal Hospital", "id": "c5278fc4-0f38-4302-9174-5d8a3e2667c3"}, {"name": "Station Plaza Veterinary Group", "id": "430e6194-ea8b-4da5-9367-95689b4de04a"}, {"name": "Stoney Creek Veterinary Hospital", "id": "1af4d732-edf2-496e-8305-952e0a53bcf2"}, {"name": "Sun Dog Cat Moon Veterinary Clinic", "id": "32c66890-970e-4af5-98d6-2ef4c70bd32c"}, {"name": "Vernon Woods Animal Hospital", "id": "d5e6b3cc-a2e7-4932-9a78-2c7e5c6e9185"}, {"name": "Veterinary Wellness Center of New Haven", "id": "bd23a5ff-1e02-4e9e-a672-909feae412e2"}, {"name": "Walton Gwinnett Animal Clinic", "id": "ab36cc8c-afa3-4d96-8047-8508b8bec88e"}, {"name": "West Hills Animal Hospital", "id": "4c13b982-ebed-46e3-9364-6c9bf5bda79d"}, {"name": "West Hills North Veterinary Clinic", "id": "b9cbc2b1-cafd-40f5-84a3-ff1071e6ec76"}, {"name": "West Houston Veterinary Medical Associates", "id": "a4fb5388-e635-496b-bd0e-22e26034fcf8"}, {"name": "Westchester Veterinary Hospital", "id": "acbce677-18d3-4d0f-9632-e3a0b124d824"}, {"name": "Wilkes County Veterinary Services", "id": "478bb655-3948-4ed8-96ec-d313f2b962d1"}];
+  var origin = 'https://tbowers-eng-6306-today-badge-contrast.d3hnz62kcpto2d.amplifyapp.com';
+
+  var grid = document.getElementById('grid');
+  var slots = CLINICS.map(function (clinic) {
+    var card = document.createElement('section');
+    card.className = 'clinic';
+    var head = document.createElement('h2');
+    var name = document.createElement('span');
+    name.textContent = clinic.name;
+    var booking = document.createElement('a');
+    booking.href = origin + '/' + clinic.id;
+    booking.target = '_blank';
+    booking.rel = 'noopener';
+    booking.textContent = 'Booking page';
+    head.appendChild(name);
+    head.appendChild(booking);
+    var slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.innerHTML = '<span class="waiting">Waiting to load…</span>';
+    card.appendChild(head);
+    card.appendChild(slot);
+    grid.appendChild(card);
+    return { clinic: clinic, slot: slot };
+  });
+
+  // Each widget asks Oliver for its clinic's times, and Oliver allows one visitor 30 of those a minute. Loading 25,
+  // then waiting a full minute before the next 25, keeps this page under that limit.
+  var BATCH = 25;
+  var PAUSE_MS = 65000;
+  var status = document.getElementById('status');
+  var loaded = 0;
+  function loadBatch() {
+    slots.slice(loaded, loaded + BATCH).forEach(function (item) {
+      item.slot.innerHTML = '';
+      var tag = document.createElement('script');
+      tag.src = origin + '/next-available-widget.js';
+      tag.async = true;
+      tag.setAttribute('data-clinic', item.clinic.id);
+      item.slot.appendChild(tag);
+    });
+    loaded = Math.min(loaded + BATCH, slots.length);
+    if (loaded < slots.length) {
+      var resumeAt = Date.now() + PAUSE_MS;
+      var tick = setInterval(function () {
+        var left = Math.max(0, Math.ceil((resumeAt - Date.now()) / 1000));
+        status.textContent = loaded + ' of ' + slots.length + ' loaded, next ' + Math.min(BATCH, slots.length - loaded) + ' in ' + left + ' s';
+        if (left === 0) { clearInterval(tick); loadBatch(); }
+      }, 1000);
+    } else {
+      status.textContent = 'All ' + slots.length + ' loaded';
+    }
+  }
+  loadBatch();
+</script>
+</body>
+</html>
